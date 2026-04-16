@@ -1,0 +1,106 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct Node {
+    char type[20];
+    float amount;
+    struct Node* next;
+};
+
+struct Node* head = NULL;
+
+// Add Transaction
+void addTransaction(char type[], float amount) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+
+    strcpy(newNode->type, type);
+    newNode->amount = amount;
+    newNode->next = NULL;
+
+    if (head == NULL) {
+        head = newNode;
+    } else {
+        struct Node* temp = head;
+        while (temp->next != NULL) {
+            temp = temp->next;
+        }
+        temp->next = newNode;
+    }
+}
+
+// Display Statement
+void display() {
+    struct Node* temp = head;
+
+    if (temp == NULL) {
+        printf("\nNo Transactions Found!\n");
+        return;
+    }
+
+    printf("\nBank Statement:\n");
+
+    while (temp != NULL) {
+        printf("%s : %.2f\n", temp->type, temp->amount);
+        temp = temp->next;
+    }
+}
+
+// Search Transaction
+void search(float amt) {
+    struct Node* temp = head;
+
+    while (temp != NULL) {
+        if (temp->amount == amt) {
+            printf("Transaction Found: %s\n", temp->type);
+            return;
+        }
+        temp = temp->next;
+    }
+
+    printf("Transaction Not Found\n");
+}
+
+int main() {
+    int choice;
+    char type[20];
+    float amount;
+
+    do {
+        printf("\n1. Add Transaction\n2. Display Statement\n3. Search\n4. Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        switch(choice) {
+            case 1:
+                printf("Enter Type (Deposit/Withdraw): ");
+                scanf("%s", type);
+
+                printf("Enter Amount: ");
+                scanf("%f", &amount);
+
+                addTransaction(type, amount);
+                break;
+
+            case 2:
+                display();
+                break;
+
+            case 3:
+                printf("Enter amount to search: ");
+                scanf("%f", &amount);
+                search(amount);
+                break;
+
+            case 4:
+                printf("Exiting...\n");
+                break;
+
+            default:
+                printf("Invalid Choice!\n");
+        }
+
+    } while(choice != 4);
+
+    return 0;
+}
